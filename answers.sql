@@ -1,3 +1,4 @@
+USE salesdb;
 -- Q1: Convert ProductDetail table into 1NF
 -- Create the new normalized table
 CREATE TABLE ProductDetail_1NF (
@@ -18,8 +19,8 @@ VALUES
 
 
 -- Q2: Convert OrderDetails into 2NF
--- Table 1: Orders (removes partial dependency)
-CREATE TABLE Orders (
+-- Table 1: Orders_2NF (removes partial dependency)
+CREATE TABLE Orders_2NF (
     OrderID INT PRIMARY KEY,
     CustomerName VARCHAR(100)
 );
@@ -30,11 +31,11 @@ CREATE TABLE OrderProducts (
     Product VARCHAR(100),
     Quantity INT,
     PRIMARY KEY (OrderID, Product),
-    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+    FOREIGN KEY (OrderID) REFERENCES Orders_2NF(OrderID)
 );
 
--- Insert data into Orders
-INSERT INTO Orders (OrderID, CustomerName)
+-- Insert data into Orders_2NF
+INSERT INTO Orders_2NF (OrderID, CustomerName)
 VALUES
 (101, 'John Doe'),
 (102, 'Jane Smith'),
@@ -49,3 +50,4 @@ VALUES
 (102, 'Keyboard', 1),
 (102, 'Mouse', 2),
 (103, 'Phone', 1);
+
